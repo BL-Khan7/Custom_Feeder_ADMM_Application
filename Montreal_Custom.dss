@@ -1,0 +1,462 @@
+Clear
+Set DefaultBaseFrequency=60
+
+! Note that this is a 3-wire delta system. 
+! Node voltages are line-ground 
+! Be careful if you put line-neutral connected loads
+
+New object=circuit.Montreal_Custom
+~ basekv=230 pu=1.01 MVAsc3=200000 MVAsc1=210000
+
+! Substation Transformer
+New Transformer.SubXF Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=sourcebus conn=Delta kv=230   kva=25000   %r=1
+~ wdg=2 bus=RG60       conn=Delta kv=25   kva=25000   %r=1
+
+! Load Transformer 1
+New Transformer.B12  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=12       conn=Delta kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load12       conn=wye kv=0.480  kva=500    %r=0.045
+
+! Load Transformer 2
+New Transformer.B10  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=10       conn=Delta kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load10       conn=Wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 3
+New Transformer.B1  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=1       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1       conn=Wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 4
+New Transformer.B2_3  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL23       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load23       conn=Wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 5
+New Transformer.B6_7  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL67       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load67       conn=Wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 6
+New Transformer.B0_4  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL04       conn=Delta kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load04       conn=Wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 7
+New Transformer.B22  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=22       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load22       conn=Wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 8
+New Transformer.B3_7  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL37       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load37       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 9
+New Transformer.B7_8  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL78       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load78       conn=Wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 10
+New Transformer.B4_24  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL424       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load424       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 11
+New Transformer.B11_23  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1123       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1123       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 12 
+New Transformer.B4  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=4       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load4       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 13
+New Transformer.B5_24  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL524       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load524       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 14
+New Transformer.B5_11  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL511       conn=Delta kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load511       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 15
+New Transformer.B13_19  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1319       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1319       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 16
+New Transformer.B5_16  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL516       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load516       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 17
+New Transformer.B13_30  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1330       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1330       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 18
+New Transformer.B29_30  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL2930      conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load2930       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 19
+New Transformer.B27_29  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL2729       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load2729       conn=wye kv=0.480  kva=500    %r=0.045   
+
+!Load Transformer 20
+New Transformer.B28_30  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL2830       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load2830       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 21
+New Transformer.B27_28  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL2728       conn=Delta  kv=25  kva=500    %r=0.045            
+~ wdg=2 bus=Load2728       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 22
+New Transformer.B25_27  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL2527       conn=Delta  kv=25  kva=500    %r=0.045    
+~ wdg=2 bus=Load2527       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 23
+New Transformer.B26_28  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL2628       conn=Delta  kv=25  kva=500    %r=0.045          
+~ wdg=2 bus=Load2628       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 24
+New Transformer.B25_26  Phases=3 Windings=2 Xhl=1.81              
+~ wdg=1 bus=midL2526       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load2526       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 25
+New Transformer.B19_20  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1920       conn=Delta  kv=25  kva=500    %r=0.045       
+~ wdg=2 bus=Load1920       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 26
+New Transformer.B18_25  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1825       conn=Delta  kv=25  kva=500    %r=0.045  
+~ wdg=2 bus=Load1825       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 27
+New Transformer.B14_26  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1426       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1426       conn=wye kv=0.480  kva=500    %r=0.045   
+
+!Load Transformer 28
+New Transformer.B14_18  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1418       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1418       conn=wye kv=0.480  kva=500    %r=0.045 
+
+!Load Transformer 29
+New Transformer.B17_18  Phases=3 Windings=2 Xhl=1.81    
+~ wdg=1 bus=midL1718       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1718       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 30
+New Transformer.B14_36  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1436       conn=Delta  kv=25  kva=500    %r=0.045         
+~ wdg=2 bus=Load1436       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 31
+New Transformer.B20_37  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL2037       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load2037       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 32
+New Transformer.B34_36  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL3436       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load3436       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 33
+New Transformer.B35_37  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL3537       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load3537       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 34
+New Transformer.B15_21  Phases=3 Windings=2 Xhl=1.81      
+~ wdg=1 bus=midL1521       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1521       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 35
+New Transformer.B15_17  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1517       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1517       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 36
+New Transformer.B17_31  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL1731       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load1731       conn=wye kv=0.480  kva=500    %r=0.045
+
+!Load Transformer 37
+New Transformer.B31_32  Phases=3 Windings=2 Xhl=1.81
+~ wdg=1 bus=midL3132       conn=Delta  kv=25  kva=500    %r=0.045
+~ wdg=2 bus=Load3132       conn=wye kv=0.480  kva=500    %r=0.045
+
+
+! import line codes with phase impedance matrices
+Redirect        LineCodes.DSS
+
+! Lines 
+New Line.LG60  Phases=3 Bus1=RG60.1.2.3  Bus2=27.1.2.3  LineCode=721  Length=10  Units=m
+"""
+New Line.L06     Phases=3 Bus1=0.1.2.3  Bus2=6.1.2.3  LineCode=721  Length=43  Units=m
+New Line.L010     Phases=3 Bus1=0.1.2.3  Bus2=10.1.2.3  LineCode=721  Length=83  Units=m
+New Line.L12     Phases=3 Bus1=1.1.2.3  Bus2=2.1.2.3  LineCode=721  Length=56  Units=m
+
+!>>>>>> New Line.L23a     Phases=3 Bus1=2.1.2.3  Bus2=midL23.1.2.3  LineCode=721  Length=72.5  Units=m
+New Line.L23b     Phases=3 Bus1=midL23.1.2.3  Bus2=3.1.2.3  LineCode=721  Length=72.5  Units=m
+
+New Line.L37a     Phases=3 Bus1=3.1.2.3  Bus2=midL37.1.2.3  LineCode=721  Length=45.5  Units=m
+New Line.L37b     Phases=3 Bus1=midL37.1.2.3  Bus2=7.1.2.3  LineCode=721  Length=45.5  Units=m
+
+
+!>>>>>>New Line.L04a     Phases=3 Bus1=0.1.2.3  Bus2=midL04.1.2.3  LineCode=721  Length=73.5  Units=m
+New Line.L04b     Phases=3 Bus1=midL04.1.2.3  Bus2=4.1.2.3  LineCode=721  Length=73.5  Units=m
+
+New Line.L422     Phases=3 Bus1=4.1.2.3  Bus2=22.1.2.3  LineCode=721  Length=56  Units=m
+
+New Line.L516a     Phases=3 Bus1=5.1.2.3  Bus2=midL516.1.2.3  LineCode=721  Length=24.5  Units=m
+New Line.L516b     Phases=3 Bus1=midL516.1.2.3  Bus2=16.1.2.3  LineCode=721  Length=24.5  Units=m
+
+
+New Line.L511a     Phases=3 Bus1=5.1.2.3  Bus2=midL511.1.2.3  LineCode=721  Length=56  Units=m
+New Line.L511b     Phases=3 Bus1=midL511.1.2.3  Bus2=11.1.2.3  LineCode=721  Length=56  Units=m
+
+
+New Line.L524a     Phases=3 Bus1=5.1.2.3  Bus2=midL524.1.2.3  LineCode=721  Length=24.5  Units=m
+New Line.L524b     Phases=3 Bus1=midL524.1.2.3  Bus2=24.1.2.3  LineCode=721  Length=24.5  Units=m
+
+
+New Line.L16     Phases=3 Bus1=1.1.2.3  Bus2=6.1.2.3  LineCode=721  Length=33  Units=m
+!>>>>New Line.L47     Phases=3 Bus1=4.1.2.3  Bus2=7.1.2.3  LineCode=721  Length=43  Units=m
+
+New Line.L67a     Phases=3 Bus1=6.1.2.3  Bus2=midL67.1.2.3  LineCode=721  Length=73  Units=m
+New Line.L67b    Phases=3 Bus1=midL67.1.2.3  Bus2=7.1.2.3  LineCode=721  Length=73  Units=m
+ 
+New Line.L833     Phases=3 Bus1=8.1.2.3  Bus2=33.1.2.3  LineCode=721  Length=31  Units=m
+
+New Line.L78a     Phases=3 Bus1=7.1.2.3  Bus2=midL78.1.2.3  LineCode=721  Length=67.5  Units=m
+New Line.L78b     Phases=3 Bus1=midL78.1.2.3  Bus2=8.1.2.3  LineCode=721  Length=67.5  Units=m
+
+New Line.L1012     Phases=3 Bus1=10.1.2.3  Bus2=12.1.2.3  LineCode=721  Length=48  Units=m
+
+New Line.L1113     Phases=3 Bus1=11.1.2.3  Bus2=13.1.2.3  LineCode=721  Length=24  Units=m
+
+New Line.L1238     Phases=3 Bus1=12.1.2.3  Bus2=38.1.2.3  LineCode=721  Length=53  Units=m
+New Line.L912     Phases=3 Bus1=9.1.2.3  Bus2=12.1.2.3  LineCode=721  Length=35  Units=m
+
+!>>>>New Line.L1330a     Phases=3 Bus1=13.1.2.3  Bus2=midL1330.1.2.3  LineCode=721  Length=31  Units=m
+
+New Line.L1330b     Phases=3 Bus1=midL1330.1.2.3  Bus2=30.1.2.3  LineCode=721  Length=31  Units=m
+
+
+New Line.L1319a     Phases=3 Bus1=13.1.2.3  Bus2=midL1319.1.2.3  LineCode=721  Length=35.5  Units=m
+New Line.L1319b     Phases=3 Bus1=midL1319.1.2.3  Bus2=19.1.2.3  LineCode=721  Length=35.5  Units=m
+
+
+New Line.L1436a     Phases=3 Bus1=14.1.2.3  Bus2=midL1436.1.2.3  LineCode=721  Length=40.5  Units=m
+New Line.L1436b     Phases=3 Bus1=midL1436.1.2.3  Bus2=36.1.2.3  LineCode=721  Length=40.5  Units=m
+
+New Line.L1420     Phases=3 Bus1=14.1.2.3  Bus2=20.1.2.3  LineCode=721  Length=71  Units=m
+
+New Line.L1418a     Phases=3 Bus1=14.1.2.3  Bus2=midL1418.1.2.3  LineCode=721  Length=71  Units=m
+New Line.L1418b     Phases=3 Bus1=midL1418.1.2.3  Bus2=18.1.2.3  LineCode=721  Length=71  Units=m
+       
+New Line.L1521a     Phases=3 Bus1=15.1.2.3  Bus2=midL1521.1.2.3  LineCode=721  Length=36  Units=m
+New Line.L1521b     Phases=3 Bus1=midL1521.1.2.3  Bus2=21.1.2.3  LineCode=721  Length=36  Units=m
+
+New Line.L1517a     Phases=3 Bus1=15.1.2.3  Bus2=midL1517.1.2.3  LineCode=721  Length=73  Units=m
+New Line.L1517b     Phases=3 Bus1=midL1517.1.2.3  Bus2=17.1.2.3  LineCode=721  Length=73  Units=m
+
+New Line.L1718a     Phases=3 Bus1=17.1.2.3  Bus2=midL1718.1.2.3  LineCode=721  Length=75.425  Units=m
+New Line.L1718b     Phases=3 Bus1=midL1718.1.2.3  Bus2=18.1.2.3  LineCode=721  Length=75.425  Units=m
+
+New Line.L1825a     Phases=3 Bus1=18.1.2.3  Bus2=midL1825.1.2.3  LineCode=721  Length=31.3  Units=m
+New Line.L1825b     Phases=3 Bus1=midL1825.1.2.3  Bus2=25.1.2.3  LineCode=721  Length=31.3  Units=m
+
+New Line.L1920a     Phases=3 Bus1=19.1.2.3  Bus2=midL1920.1.2.3  LineCode=721  Length=115.7  Units=m
+
+!>>>>New Line.L1920b     Phases=3 Bus1=midL1920.1.2.3  Bus2=20.1.2.3  LineCode=721  Length=115.7  Units=m
+
+!>>>>New Line.L2137     Phases=3 Bus1=21.1.2.3  Bus2=37.1.2.3  LineCode=721  Length=32.19287593  Units=m
+
+New Line.L2223     Phases=3 Bus1=22.1.2.3  Bus2=23.1.2.3  LineCode=721  Length=118.3603045  Units=m
+
+!>>>>New Line.L1123a     Phases=3 Bus1=11.1.2.3  Bus2=midL1123.1.2.3  LineCode=721  Length=60  Units=m
+New Line.L1123b     Phases=3 Bus1=midL1123.1.2.3  Bus2=23.1.2.3  LineCode=721  Length=60  Units=m
+
+
+New Line.L824     Phases=3 Bus1=8.1.2.3  Bus2=24.1.2.3  LineCode=721  Length=42.92634948  Units=m
+
+New Line.L424a     Phases=3 Bus1=4.1.2.3  Bus2=midL424.1.2.3  LineCode=721  Length=67  Units=m
+New Line.L424b     Phases=3 Bus1=midL424.1.2.3  Bus2=24.1.2.3  LineCode=721  Length=67  Units=m
+
+
+New Line.L2527a     Phases=3 Bus1=25.1.2.3  Bus2=midL2527.1.2.3  LineCode=721  Length=26.57  Units=m  
+New Line.L2527b     Phases=3 Bus1=midL2527.1.2.3  Bus2=27.1.2.3  LineCode=721  Length=26.57  Units=m
+
+
+!>>>>New Line.L1426a     Phases=3 Bus1=14.1.2.3  Bus2=midL1426.1.2.3  LineCode=721  Length=31.3  Units=m
+New Line.L1426b     Phases=3 Bus1=midL1426.1.2.3  Bus2=26.1.2.3  LineCode=721  Length=31.3  Units=m
+       
+
+New Line.L2526a     Phases=3 Bus1=25.1.2.3  Bus2=midL2526.1.2.3  LineCode=721  Length=70  Units=m
+New Line.L2526b     Phases=3 Bus1=midL2526.1.2.3  Bus2=26.1.2.3  LineCode=721  Length=70  Units=m
+"""
+
+New Line.L2728a     Phases=3 Bus1=27.1.2.3  Bus2=midL2728.1.2.3  LineCode=721  Length=69.35  Units=m 
+New Line.L2728b     Phases=3 Bus1=midL2728.1.2.3  Bus2=28.1.2.3  LineCode=721  Length=69.35  Units=m 
+
+
+"""
+New Line.L2628a     Phases=3 Bus1=26.1.2.3  Bus2=midL2628.1.2.3  LineCode=721  Length=25.25  Units=m
+!>>>>New Line.L2628b     Phases=3 Bus1=midL2628.1.2.3  Bus2=28.1.2.3  LineCode=721  Length=25.25  Units=m
+"""
+
+New Line.L2729a     Phases=3 Bus1=27.1.2.3  Bus2=midL2729.1.2.3  LineCode=721  Length=23  Units=m
+New Line.L2729b     Phases=3 Bus1=midL2729.1.2.3  Bus2=29.1.2.3  LineCode=721  Length=23  Units=m
+"""
+New Line.L1629     Phases=3 Bus1=16.1.2.3  Bus2=29.1.2.3  LineCode=721  Length=13 Units=m
+
+!>>>>New Line.L2830a     Phases=3 Bus1=28.1.2.3  Bus2=midL2830.1.2.3  LineCode=721  Length=29.3  Units=m 
+New Line.L2830b     Phases=3 Bus1=midL2830.1.2.3  Bus2=30.1.2.3  LineCode=721  Length=29.3  Units=m
+
+New Line.L2930a     Phases=3 Bus1=29.1.2.3  Bus2=midL2930.1.2.3  LineCode=721  Length=70  Units=m
+New Line.L2930b     Phases=3 Bus1=midL2930.1.2.3  Bus2=30.1.2.3  LineCode=721  Length=70  Units=m
+
+New Line.L1731a     Phases=3 Bus1=17.1.2.3  Bus2=midL1731.1.2.3  LineCode=721  Length=33.5  Units=m
+New Line.L1731b     Phases=3 Bus1=midL1731.1.2.3  Bus2=31.1.2.3  LineCode=721  Length=33.5  Units=m
+New Line.L3132a     Phases=3 Bus1=31.1.2.3  Bus2=midL3132.1.2.3  LineCode=721  Length=37  Units=m
+New Line.L3132b     Phases=3 Bus1=midL3132.1.2.3  Bus2=32.1.2.3  LineCode=721  Length=37  Units=m
+
+New Line.L1535     Phases=3 Bus1=15.1.2.3  Bus2=35.1.2.3  LineCode=721  Length=31.15267825  Units=m
+
+!>>>New Line.L3536     Phases=3 Bus1=35.1.2.3  Bus2=36.1.2.3  LineCode=721  Length=37.59  Units=m
+
+New Line.L3436a     Phases=3 Bus1=34.1.2.3  Bus2=midL3436.1.2.3  LineCode=721  Length=27  Units=m
+New Line.L3436b     Phases=3 Bus1=midL3436.1.2.3  Bus2=36.1.2.3  LineCode=721  Length=27  Units=m
+
+New Line.L2037a     Phases=3 Bus1=20.1.2.3  Bus2=midL2037.1.2.3  LineCode=721  Length=59.5  Units=m
+!>>>>New Line.L2037b     Phases=3 Bus1=midL2037.1.2.3  Bus2=37.1.2.3  LineCode=721  Length=59.5  Units=m
+
+New Line.L3537a     Phases=3 Bus1=35.1.2.3  Bus2=midL3537.1.2.3  LineCode=721  Length=35.5  Units=m
+New Line.L3537b     Phases=3 Bus1=midL3537.1.2.3  Bus2=37.1.2.3  LineCode=721  Length=35.5  Units=m
+New Line.L87     Phases=3 Bus1=8.1.2.3  Bus2=7.1.2.3  LineCode=721  Length=43  Units=m
+"""
+! Regulator - open delta with C leading, A lagging, base LDC setting is 1.5 + j3
+!new transformer.reg1a phases=1 windings=2 bank=reg1 buses=(799.1.2 799r.1.2) conns='delta delta' kvs="4.8 4.8" kvas="2000 2000" XHL=1
+!new regcontrol.creg1a transformer=reg1a winding=2 vreg=122 band=2 ptratio=40 ctprim=350 R=-0.201 X=3.348
+!new transformer.reg1c like=reg1a bank=reg1 buses=(799.3.2 799r.3.2)
+!new regcontrol.creg1c like=creg1a transformer=reg1c R=2.799 X=1.848
+!New Line.Jumper Phases=1 Bus1=799.2      Bus2=799r.2     r0=1e-3 r1=1e-3 x0=0 x1=0 c0=0 c1=0
+
+New Load.S12      Bus1=Load12.1.2.3  Phases=3 Conn=wye Model=1 kV=  0.48 kW= 14.59 kVAR = 4.8
+!New Load.EVC7     Bus1=Load12.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV7 Bus1=Load12.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+
+New Load.S10      Bus1=Load10.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 22.96 kVAR = 7.5
+New Load.S1      Bus1=Load1.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 23.45 kVAR = 7.7
+
+New Load.S23      Bus1=Load23.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 16.59 kVAR = 5.4
+!New Load.EVC5     Bus1=Load23.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV5 Bus1=Load23.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+New Load.S67      Bus1=Load67.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 30.68 kVAR = 10.08
+
+New Load.S04      Bus1=Load04.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 9.29 kVAR = 3.05
+!New Load.EVC6     Bus1=Load04.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV6 Bus1=Load04.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+New Load.S22     Bus1=Load22.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 66.01 kVAR = 21.7
+New Load.S37      Bus1=Load37.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 22.6 kVAR = 7.4
+New Load.S78      Bus1=Load78.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 58.6 kVAR = 19.3
+
+New Load.S424      Bus1=Load424.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 128.06 kVAR = 42.1
+
+New Load.S1123      Bus1=Load1123.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 9.84 kVAR = 3.23
+New Load.S4      Bus1=Load4.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 5.8 kVAR = 1.9
+
+New Load.S524      Bus1=Load524.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 29.4 kVAR = 9.7
+!New Load.EVC9     Bus1=Load524.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV9 Bus1=Load524.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+New Load.S511      Bus1=Load511.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 16.5 kVAR = 5.4
+!New Load.EVC4     Bus1=Load511.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV4 Bus1=Load511.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+
+New Load.S1319      Bus1=Load1319.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 13.6 kVAR = 4.46
+New Load.S516      Bus1=Load516.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 10.94 kVAR = 3.59
+New Load.S1330      Bus1=Load1330.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 12.53 kVAR = 4.11
+New Load.S2930      Bus1=Load2930.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 52.64 kVAR = 17.30
+
+New Load.S2729      Bus1=Load2729.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 14.30 kVAR = 4.70
+!New Load.EVC8     Bus1=Load2729.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV8 Bus1=Load2729.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+New Load.S2830      Bus1=Load2830.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 55.38 kVAR = 18.20
+New Load.S2728      Bus1=Load2728.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 73.61 kVAR = 24.19
+New Load.S2527      Bus1=Load2527.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 15.43 kVAR = 5.07
+New Load.S2628      Bus1=Load2628.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 19.46 kVAR = 6.39
+New Load.S2526      Bus1=Load2526.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 89.66 kVAR = 29.47
+New Load.S1920      Bus1=Load1920.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 88.49 kVAR = 29.1
+
+New Load.S1825      Bus1=Load1825.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 13.97 kVAR = 4.6
+!New Load.EVC3     Bus1=Load1825.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV3 Bus1=Load1825.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+
+New Load.S1426      Bus1=Load1426.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 20.75 kVAR = 6.8
+New Load.S1418      Bus1=Load1418.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 37.80 kVAR = 12.42
+New Load.S1718      Bus1=Load1718.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 124.2 kVAR = 40.85
+New Load.S1436      Bus1=Load1436.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 122.6 kVAR = 40.30
+
+New Load.S2037      Bus1=Load2037.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 50.55 kVAR = 16.61
+!New Load.EVC2     Bus1=Load2037.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV2 Bus1=Load2037.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+New Load.S3436      Bus1=Load3436.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 19 kVAR = 6.22
+New Load.S3537      Bus1=Load3537.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 8.2 kVAR = 2.69
+New Load.S1521      Bus1=Load1521.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 34.1 kVAR = 11.22
+
+New Load.S1517      Bus1=Load1517.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 41.17 kVAR = 13.53
+!New Load.EVC1     Bus1=Load1517.1.2.3 Phases=3 Conn=wye Model=1 kV=0.48 kW=21.6 kVAR=3
+New PVSystem.PV1 Bus1=Load1517.1.2.3 Phases=3 kva= 22 pmpp=22 pf=1 kV=(0.48 3 sqrt /) model=1
+
+
+New Load.S1731      Bus1=Load1731.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 16.02 kVAR = 5.26
+New Load.S3132      Bus1=Load3132.1.2.3 Phases=3 Conn=wye Model=1 kV=  0.48 kW= 34.67 kVAR = 11.39
+
+
+Set VoltageBases = "230, 25 ,0.48"
+CalcVoltageBases
+BusCoords Custom_2xy.csv
+
+
+New Energymeter.M1  Line.LG60  1
+
+!solve mode=direct
+set maxiterations=100
+solve
+plot Scatter
+
+show voltages LL Nodes
+show currents residual=y elements
+show powers kva elements
+! show taps
+
+Set MarkTransformers=yes
+!Interpolate    ! requires an energyMeter
+plot circuit Power
+!max=1455.28 y y C1=$00FF0000
+
+!Plot profile phases=all
+
+
